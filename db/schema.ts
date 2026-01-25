@@ -98,8 +98,14 @@ export const usersTable = pgTable("poultry_users", {
   name: varchar({ length: 255 }).notNull(),
   email: varchar({ length: 255 }).notNull().unique(),
   role: varchar({ length: 50 }).default("user"),
+  password: varchar({length: 255}).notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
+  isVerified: boolean("verified").default(false), 
+  verificationCode: varchar("verification_code", {length: 64}),
+  verificationExpiry: timestamp("code_expiry"),
+  resetCode: varchar({length: 10}),
+  resetExpiry: timestamp()
 });
 
 // Suppliers Table

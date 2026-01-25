@@ -1,0 +1,4 @@
+To do: 
+Change verificationurl in verificationmail during deployment
+Add the custom domain to the senders details in the verificationEmail, resetMail and .env
+Edit sender details
